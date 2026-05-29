@@ -1,0 +1,230 @@
+.ios-app {
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) 1rem calc(env(safe-area-inset-bottom) + 1rem);
+  max-width: 480px;
+  margin: 0 auto;
+  color: var(--text);
+  font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+}
+
+.ios-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0.75rem 0 1rem;
+}
+
+.ios-header h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.ios-header p {
+  margin: 0.2rem 0 0;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+.ios-lang {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.ios-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.ios-stats > div {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0.5rem 0.35rem;
+  text-align: center;
+}
+
+.ios-stat-label {
+  display: block;
+  font-size: 0.55rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.2rem;
+}
+
+.ios-stats strong {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.ios-room-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 0.75rem;
+}
+
+.ios-room-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ios-fan-spin {
+  animation: ios-spin 0.5s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes ios-spin {
+  to { transform: rotate(360deg); }
+}
+
+.ios-lcd {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 0.75rem;
+  border-radius: 10px;
+  background: #0c1810;
+  border: 1px solid rgba(61, 220, 132, 0.35);
+}
+
+.ios-lcd-tag {
+  font-size: 0.6rem;
+  color: #3ddc84;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.ios-lcd-msg {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: #3ddc84;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ios-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.55rem;
+  margin-bottom: 0.75rem;
+}
+
+.ios-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  min-height: 72px;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.ios-tile:active {
+  transform: scale(0.98);
+}
+
+.ios-tile.active {
+  border-color: rgba(212, 160, 84, 0.5);
+  background: rgba(212, 160, 84, 0.1);
+}
+
+.ios-tile.warn {
+  border-color: rgba(232, 90, 90, 0.5);
+  background: rgba(232, 90, 90, 0.08);
+}
+
+.ios-tile-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.ios-tile-label {
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ios-tile-value {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ios-emergency {
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 0.75rem;
+  border-radius: 12px;
+  border: 1px solid rgba(232, 90, 90, 0.45);
+  background: rgba(232, 90, 90, 0.12);
+  color: var(--red);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ios-emergency:active {
+  transform: scale(0.99);
+}
+
+.ios-pin-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+
+.ios-pin-key,
+.ios-pin-ok {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ios-pin-ok {
+  color: var(--amber);
+  border-color: rgba(212, 160, 84, 0.4);
+  background: rgba(212, 160, 84, 0.12);
+  font-size: 0.78rem;
+}
+
+.ios-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.62rem;
+  color: var(--text-dim);
+  opacity: 0.6;
+  padding-top: 0.25rem;
+}

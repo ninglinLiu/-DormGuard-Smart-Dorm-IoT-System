@@ -1,0 +1,224 @@
+.digital-twin {
+  padding: 0;
+  overflow: hidden;
+}
+
+.twin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1rem 1.25rem 0.75rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.twin-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.twin-fullscreen-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.twin-fullscreen-btn:hover {
+  color: var(--amber);
+  border-color: rgba(212, 160, 84, 0.4);
+}
+
+.digital-twin-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #0a0a0c;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.digital-twin-fullscreen .twin-canvas-wrap {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+}
+
+.digital-twin-fullscreen .twin-canvas-wrap--circuit {
+  min-height: 0;
+}
+
+.twin-canvas-wrap--circuit {
+  height: min(78vh, 880px);
+  min-height: 520px;
+}
+
+.digital-twin-fullscreen .twin-header,
+.digital-twin-fullscreen .twin-legend {
+  flex-shrink: 0;
+}
+
+.twin-fullscreen-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1001;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid rgba(232, 90, 90, 0.4);
+  background: rgba(232, 90, 90, 0.15);
+  color: #e85a5a;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.twin-fullscreen-close:hover {
+  background: rgba(232, 90, 90, 0.25);
+}
+
+.view-mode-toggle {
+  display: flex;
+  gap: 0.35rem;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 0.25rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.view-mode-toggle button {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.view-mode-toggle button.active {
+  background: rgba(212, 160, 84, 0.2);
+  color: var(--amber);
+  box-shadow: 0 0 12px rgba(212, 160, 84, 0.15);
+}
+
+.view-mode-toggle button:hover:not(.active) {
+  color: var(--text-muted);
+}
+
+.legend-wire {
+  color: var(--amber-dim);
+  font-size: 0.68rem;
+}
+
+.twin-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.twin-hint {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.twin-hint strong {
+  color: var(--amber);
+}
+
+.twin-locked-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(212, 160, 84, 0.15);
+  color: var(--amber);
+  border: 1px solid rgba(212, 160, 84, 0.3);
+  font-family: var(--font-mono);
+}
+
+.twin-canvas-wrap {
+  position: relative;
+  height: min(62vh, 620px);
+  min-height: 420px;
+  background: #12141a;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.twin-canvas-wrap canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+}
+
+.twin-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+.twin-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.twin-legend span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.twin-legend .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.twin-legend .dot.green { background: #5ec482; }
+.twin-legend .dot.blue { background: #7eb8da; }
+.twin-legend .dot.amber { background: #d4a054; }
+.twin-legend .dot.red { background: #e85a5a; }
+
+@media (max-width: 768px) {
+  .twin-canvas-wrap {
+    height: 50vh;
+    min-height: 320px;
+  }
+
+  .twin-header h3 {
+    font-size: 0.95rem;
+  }
+
+  .twin-hint {
+    font-size: 0.75rem;
+  }
+}

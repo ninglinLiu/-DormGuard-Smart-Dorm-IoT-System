@@ -1,0 +1,231 @@
+.security-console {
+  padding: 1.25rem;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.panel-header h3 {
+  margin: 0;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.lock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.lock-badge.locked {
+  background: rgba(212, 160, 84, 0.15);
+  color: var(--amber);
+  border: 1px solid rgba(212, 160, 84, 0.3);
+}
+
+.lock-badge.unlocked {
+  background: rgba(94, 196, 130, 0.15);
+  color: var(--green);
+  border: 1px solid rgba(94, 196, 130, 0.3);
+}
+
+.pin-hint-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem;
+  margin-bottom: 0.75rem;
+  background: rgba(212, 160, 84, 0.06);
+  border: 1px solid rgba(212, 160, 84, 0.15);
+  border-radius: 10px;
+  color: var(--amber);
+}
+
+.pin-hint-box p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.pin-hint-box strong {
+  color: var(--amber);
+  font-family: var(--font-mono);
+}
+
+.session-timer {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-size: 0.75rem;
+}
+
+.session-label {
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.session-bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.session-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), var(--amber));
+  border-radius: 2px;
+  transition: width 1s linear;
+}
+
+.session-count {
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  min-width: 2.5rem;
+  text-align: right;
+}
+
+.pin-display {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.pin-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--amber-dim);
+  background: transparent;
+}
+
+.pin-dot.filled {
+  background: var(--amber);
+  box-shadow: 0 0 10px rgba(212, 160, 84, 0.5);
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.key {
+  aspect-ratio: 1.4;
+  min-height: 48px;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s, border-color 0.15s;
+}
+
+.key:hover {
+  background: rgba(212, 160, 84, 0.12);
+  border-color: rgba(212, 160, 84, 0.35);
+}
+
+.key:active {
+  transform: scale(0.96);
+}
+
+.key-ok {
+  grid-column: span 3;
+  aspect-ratio: auto;
+  background: rgba(212, 160, 84, 0.15);
+  border-color: rgba(212, 160, 84, 0.4);
+  color: var(--amber);
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+}
+
+.key-star {
+  color: var(--red);
+}
+
+.key-hash {
+  color: var(--green);
+}
+
+.keypad-hint {
+  margin: 0.85rem 0 0;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Compact variant — smaller PIN pad for sidebar */
+.security-console-compact {
+  padding: 0.75rem;
+}
+
+.security-console-compact .panel-header {
+  margin-bottom: 0.6rem;
+}
+
+.security-console-compact .panel-header h3 {
+  font-size: 0.72rem;
+}
+
+.security-console-compact .lock-badge {
+  font-size: 0.65rem;
+  padding: 0.2rem 0.45rem;
+}
+
+.security-console-compact .pin-hint-box {
+  padding: 0.55rem;
+  margin-bottom: 0.5rem;
+}
+
+.security-console-compact .pin-hint-box p {
+  font-size: 0.72rem;
+}
+
+.security-console-compact .session-timer {
+  margin-bottom: 0.6rem;
+  font-size: 0.68rem;
+}
+
+.security-console-compact .keypad {
+  gap: 0.35rem;
+}
+
+.security-console-compact .key {
+  min-height: 34px;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  aspect-ratio: 1.6;
+}
+
+.security-console-compact .key-ok {
+  min-height: 32px;
+  font-size: 0.78rem;
+}
+
+.security-console-compact .keypad-hint {
+  margin-top: 0.5rem;
+  font-size: 0.62rem;
+  line-height: 1.35;
+}

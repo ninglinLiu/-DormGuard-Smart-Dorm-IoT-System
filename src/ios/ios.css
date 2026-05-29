@@ -1,0 +1,9 @@
+html,
+body {
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: #0a0a0c;
+}

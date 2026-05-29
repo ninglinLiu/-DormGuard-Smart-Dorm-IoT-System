@@ -1,0 +1,133 @@
+import type { ActivePage, DemoStep, SensorConfig } from '../types';
+
+export const CORRECT_PIN = [1, 3, 5] as const;
+export const AUTO_LOCK_SECONDS = 30;
+export const MAX_AUDIT_EVENTS = 6;
+
+export const SENSOR_CONFIGS: SensorConfig[] = [
+  {
+    id: 'pir',
+    nameKey: 'sensor.pir.name',
+    shortName: 'PIR',
+    type: 'motion',
+    pageKey: '1',
+    locationInDorm: { x: -1.8, y: 1.6, z: 0.5 },
+    descKey: 'sensor.pir.desc',
+    privacyKey: 'sensor.pir.privacy',
+    lcdNormal: 'PIR: Clear',
+    lcdAlarm: 'PIR: *** PERSON **',
+    actions: [{ id: 'trigger', labelKey: 'sensor.pir.action.trigger' }],
+  },
+  {
+    id: 'gas',
+    nameKey: 'sensor.gas.name',
+    shortName: 'Gas',
+    type: 'gas',
+    pageKey: '4',
+    locationInDorm: { x: 1.6, y: 0.4, z: -1.2 },
+    descKey: 'sensor.gas.desc',
+    privacyKey: 'sensor.gas.privacy',
+    lcdNormal: 'Gas: Normal',
+    lcdAlarm: 'Gas: Elevated',
+    actions: [{ id: 'trigger', labelKey: 'sensor.gas.action.trigger' }],
+  },
+  {
+    id: 'flame',
+    nameKey: 'sensor.flame.name',
+    shortName: 'Flame',
+    type: 'flame',
+    pageKey: '3',
+    locationInDorm: { x: -0.5, y: 1.8, z: -1.5 },
+    descKey: 'sensor.flame.desc',
+    privacyKey: 'sensor.flame.privacy',
+    lcdNormal: 'Flame: Clear',
+    lcdAlarm: 'Flame: ALERT',
+    actions: [{ id: 'trigger', labelKey: 'sensor.flame.action.trigger' }],
+  },
+  {
+    id: 'sound',
+    nameKey: 'sensor.sound.name',
+    shortName: 'Sound',
+    type: 'sound',
+    pageKey: '2',
+    locationInDorm: { x: 0, y: 2.0, z: 0 },
+    descKey: 'sensor.sound.desc',
+    privacyKey: 'sensor.sound.privacy',
+    lcdNormal: 'Sound: Quiet',
+    lcdAlarm: 'Sound: High Noise',
+    actions: [{ id: 'trigger', labelKey: 'sensor.sound.action.trigger' }],
+  },
+  {
+    id: 'climate',
+    nameKey: 'sensor.climate.name',
+    shortName: 'DHT11',
+    type: 'climate',
+    locationInDorm: { x: 1.8, y: 1.5, z: 1.0 },
+    descKey: 'sensor.climate.desc',
+    privacyKey: 'sensor.climate.privacy',
+    lcdNormal: 'T:26.0C H:58%',
+    lcdAlarm: 'DHT Err / Check',
+    actions: [
+      { id: 'trigger', labelKey: 'sensor.climate.action.trigger' },
+      { id: 'toggle', labelKey: 'sensor.climate.action.toggle' },
+    ],
+  },
+  {
+    id: 'light',
+    nameKey: 'sensor.light.name',
+    shortName: 'Light',
+    type: 'relay',
+    locationInDorm: { x: 0, y: 2.3, z: 0.8 },
+    descKey: 'sensor.light.desc',
+    privacyKey: 'sensor.light.privacy',
+    lcdNormal: 'Light: On',
+    lcdAlarm: 'Light: Safety Mode',
+    actions: [
+      { id: 'toggle', labelKey: 'sensor.light.action.toggle' },
+      { id: 'trigger', labelKey: 'sensor.light.action.trigger' },
+    ],
+  },
+  {
+    id: 'buzzer',
+    nameKey: 'sensor.buzzer.name',
+    shortName: 'Buzzer',
+    type: 'buzzer',
+    locationInDorm: { x: -1.5, y: 2.1, z: -0.8 },
+    descKey: 'sensor.buzzer.desc',
+    privacyKey: 'sensor.buzzer.privacy',
+    lcdNormal: 'Alarm: Standby',
+    lcdAlarm: 'Alarm: ACTIVE',
+    actions: [
+      { id: 'test', labelKey: 'sensor.buzzer.action.test' },
+      { id: 'silence', labelKey: 'sensor.buzzer.action.silence' },
+    ],
+  },
+  {
+    id: 'lcd',
+    nameKey: 'sensor.lcd.name',
+    shortName: 'LCD/IR',
+    type: 'display',
+    locationInDorm: { x: 1.5, y: 1.0, z: 1.5 },
+    descKey: 'sensor.lcd.desc',
+    privacyKey: 'sensor.lcd.privacy',
+    lcdNormal: 'LCD: Ready',
+    lcdAlarm: 'LCD: Alert Mode',
+    actions: [{ id: 'trigger', labelKey: 'sensor.lcd.action.trigger' }],
+  },
+];
+
+export const PAGE_KEY_MAP: Record<string, ActivePage> = {
+  '1': 'pir',
+  '2': 'sound',
+  '3': 'flame',
+  '4': 'gas',
+};
+
+export const DEMO_STEPS: DemoStep[] = [
+  { id: 'access' },
+  { id: 'overview' },
+  { id: 'test' },
+  { id: 'alarm' },
+  { id: 'audit' },
+  { id: 'autolock' },
+];
